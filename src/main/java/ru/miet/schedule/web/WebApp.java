@@ -55,3 +55,5 @@ public final class WebApp {
         System.out.println("=== Остановить: красная кнопка Stop в окне Run");
     }
 }
+
+// mvn compile exec:java -Dexec.mainClass=ru.miet.schedule.web.WebApp -Dexec.args=semester=2mvn compile exec:java -Dexec.mainClass=ru.miet.schedule.web.WebApp -Dexec.args=semester=2 */

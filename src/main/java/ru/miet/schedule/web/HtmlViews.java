@@ -60,8 +60,8 @@ final class HtmlViews {
             th{background:var(--bg);font-weight:600}
             .grid td{height:64px;font-size:13px}.grid th.pair{width:42px;text-align:center}
             .summary-table td.summary-cell{padding:0;min-width:190px;height:96px}
-            .summary-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(48px,auto) minmax(48px,auto);min-height:96px}
-            .summary-tile{min-width:0;padding:5px 7px;border:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}
+            .summary-grid{display:grid;height:100%;min-height:96px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(48px,1fr) minmax(48px,1fr)}
+            .summary-tile{min-width:0;height:100%;padding:5px 7px;border:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}
             .summary-label{display:block;font-size:10px;margin-bottom:3px}
             .summary-tile .edit{font-size:11px}
             .lec{background:var(--lec)}.sem{background:var(--sem)}.lab{background:var(--lab)}.other{background:var(--other)}
@@ -637,14 +637,14 @@ final class HtmlViews {
     private static void appendSummaryTile(StringBuilder b, Kind kind, long runId,
                                           ScheduledLesson lesson, int mask, String label) {
         String position = switch (mask) {
-            case 15 -> "grid-column:1/3;grid-row:1/3;";
-            case 3 -> "grid-column:1/3;grid-row:1/2;";
-            case 12 -> "grid-column:1/3;grid-row:2/3;";
-            case 1 -> "grid-column:1/2;grid-row:1/2;";
-            case 2 -> "grid-column:2/3;grid-row:1/2;";
-            case 4 -> "grid-column:1/2;grid-row:2/3;";
-            case 8 -> "grid-column:2/3;grid-row:2/3;";
-            default -> "";
+            case 15 -> "grid-column:1/3;grid-row:1/3;height:100%;";
+            case 3 -> "grid-column:1/3;grid-row:1/2;height:100%;";
+            case 12 -> "grid-column:1/3;grid-row:2/3;height:100%;";
+            case 1 -> "grid-column:1/2;grid-row:1/2;height:100%;";
+            case 2 -> "grid-column:2/3;grid-row:1/2;height:100%;";
+            case 4 -> "grid-column:1/2;grid-row:2/3;height:100%;";
+            case 8 -> "grid-column:2/3;grid-row:2/3;height:100%;";
+            default -> "height:100%;";
         };
         b.append("<div class=\"summary-tile ")
                 .append(css(lesson.requirement().getLessonType()))
